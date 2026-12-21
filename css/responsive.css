@@ -1,0 +1,417 @@
+/* =================================
+   1. Базовые адаптивные стили
+   ================================= */
+
+img,
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+input,
+textarea,
+select {
+    max-width: 100%;
+}
+
+main {
+    padding-inline: var(--space-md);
+}
+
+h1,
+h2,
+h3,
+p {
+    overflow-wrap: anywhere;
+}
+
+/* =================================
+   2. Шапка и навигация
+   ================================= */
+
+.site-header__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md);
+}
+
+.site-header__logo {
+    font-size: 1.5rem;
+}
+
+.site-nav {
+    width: 100%;
+}
+
+.site-nav__list {
+    flex-direction: column;
+    gap: var(--sapce-md);
+    margin: 0;
+}
+
+.site-nav__item {
+    width: 100%;
+}
+
+.site-nav__link {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 12px var(--space-md);
+}
+
+@media (min-width: 640px) {
+    .site-nav__list {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .site-nav__item {
+        width: auto;
+    }
+
+    .site-nav__link {
+        width: auto;
+    }
+}
+
+@media (min-width: 1024px) {
+  .site-header__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: var(--space-lg);
+  }
+
+  .site-nav {
+    width: auto;
+  }
+
+  .site-nav__list {
+    gap: var(--space-md);
+  }
+}
+
+/* =================================
+   3. Адаптивные сетки товаров
+   ================================= */
+
+.products-grid,
+.catalog-layout,
+.catalog-products,
+.products-detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+}
+
+@media (min-width: 640px) {
+    .products-grid,
+    .catalog-products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .products-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .catalog-layout {
+        grid-template-columns: 240px minmax(0, 1fr);
+    }
+
+    .products-grid,
+    .catalog-layout,
+    .catalog-products,
+    .products-detail {
+        gap: var(--space-md);
+    }
+}
+
+/* =================================
+   4. Главный блок (Hero)
+   ================================= */
+
+.hero {
+  padding: var(--space-md);
+  text-align: center;
+}
+
+.hero h1 {
+  margin-top: 0;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  line-height: 1.2;
+}
+
+.hero p {
+  font-size: 1rem;
+}
+
+.hero .button {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .hero {
+    padding: var(--space-xl);
+  }
+
+  .hero p {
+    font-size: 1.125rem;
+  }
+
+  .hero .button {
+    display: inline-block;
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding: 48px;
+  }
+}
+
+/* =================================
+   5. Карточки товаров
+   ================================= */
+
+.product-card {
+  min-width: 0;
+}
+
+.product-card__image {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+}
+
+.product-card__title {
+  font-size: 1.125rem;
+}
+
+.product-card__button {
+  width: 100%;
+  text-align: center;
+  min-height: 44px;
+}
+
+@media (min-width: 640px) {
+  .product-card__image {
+    height: 200px;
+  }
+
+  .product-card__button {
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .product-card__image {
+    height: 220px;
+  }
+
+  .product-card__title {
+    font-size: 1.25rem;
+  }
+}
+
+/* =================================
+   6. Страница товара
+   ================================= */
+
+.product-detail {
+  padding: var(--space-md);
+}
+
+.product-detail > * {
+  min-width: 0;
+}
+
+.product-detail__image {
+  width: 100%;
+  height: auto;
+  max-height: 250px;
+  object-fit: contain;
+}
+
+.section > h1 {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  line-height: 1.3;
+}
+
+.product-detail .button {
+  width: 100%;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .product-detail {
+    padding: var(--space-lg);
+  }
+
+  .product-detail__image {
+    max-height: 350px;
+  }
+
+  .product-detail .button {
+    width: auto;
+  }
+}
+/* =================================
+   7. Адаптивные таблицы
+   ================================= */
+
+.table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    margin-bottom: var(--space-lg);
+}
+
+.table-wrapper:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+.specs-table {
+    width: 100%;
+    min-width: 640px;
+    margin: 0;
+}
+
+.specs-table-th,
+.specs-table-td {
+    padding: var(--space-sm);
+}
+
+@media (min-width: 768px) {
+    .specs-table th,
+    .specs-table td {
+        padding: var(--space-md);
+    }
+}
+
+/* ===============================
+   8. Адаптивные изображения
+   =============================== */
+
+picture {
+  display: block;
+  max-width: 100%;
+}
+
+picture img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ===============================
+   9. Адаптивные формы
+   =============================== */
+
+.checkout-form {
+  width: 100%;
+  margin-inline: auto;
+  padding: var(--space-md);
+}
+
+.form-field {
+  min-width: 0;
+}
+
+.form-field__input {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px;
+  font-size: 1rem;
+}
+
+textarea.form-field__input {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.order-form__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.order-form__actions .button {
+  width: 100%;
+  min-height: 44px;
+  font-size: 1rem;
+}
+
+@media (min-width: 640px) {
+  .checkout-form {
+    padding: var(--space-lg);
+  }
+
+  .order-form__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .order-form__actions .button {
+    width: auto;
+  }
+}
+
+/* ===============================
+   10. Адаптивное модальное окно
+   =============================== */
+
+.order-dialog {
+  width: calc(100% - 32px);
+  max-width: 450px;
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: var(--space-md);
+}
+
+.order-dialog__title {
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+@media (min-width: 640px) {
+  .order-dialog {
+    padding: var(--space-lg);
+  }
+
+  .order-dialog__title {
+    font-size: 1.5rem;
+  }
+}
+
+/* ===============================
+   11. Форма обратной связи
+   =============================== */
+
+.feedback-form {
+  width: 100%;
+  max-width: 650px;
+  margin-inline: auto;
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+}
+
+.feedback-form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+@media (min-width: 640px) {
+  .feedback-form {
+    padding: var(--space-lg);
+  }
+}

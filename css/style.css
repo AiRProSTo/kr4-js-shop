@@ -420,24 +420,6 @@ a:focus-visible {
   background-color: var(--color-surface);
 }
 
-@media (max-width: 768px) {
-  .products-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .catalog-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .catalog-products {
-    grid-template-columns: 1fr;
-  }
-
-  .product-detail {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* Отдельная страница оформления заказа */
 
 .checkout-form {

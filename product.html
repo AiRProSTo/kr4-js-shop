@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Клавиатура Akko 3098N — ShopProject</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 
 <body>
@@ -48,9 +49,12 @@
       <h1>Механическая клавиатура Akko 3098N</h1>
 
       <article class="product-detail">
-        <img class="product-card__image" 
-         src="images/3098N_Dracula_Castl.jpg"
-         alt="Механическая клавиатура Akko 3098N">
+        <picture>
+          <source media="(max-width: 480px)" srcset="images/akko-480.jpg">
+          <img class="product-detail__image"
+               src="images/3098N_Dracula_Castl.jpg"
+               alt="Механическая клавиатура Akko 3098N">
+        </picture>
         <div class="product-detail__content">
           <h2>Описание товара</h2>
 
@@ -71,39 +75,52 @@
 
       <h2>Технические характеристики</h2>
 
-      <table class="specs-table">
-        <captionc class="specs-table__caption">
-          Характеристики механической клавиатуры Akko 3098N
-        </captionc>
-        <thead>
-          <tr>
-            <th scope="col">Характеристика</th>
-            <th scope="col">Значение</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Тип клавиатуры</th>
-            <td>Механическая</td>
-          </tr>
-          <tr>
-            <th scope="row">Формат</th>
-            <td>1800 (компактный полноразмерный)</td>
-          </tr>
-          <tr>
-            <th scope="row">Подключение</th>
-            <td>Беспроводное</td>
-          </tr>
-          <tr>
-            <th scope="row">Подсветка</th>
-            <td>RGB</td>
-          </tr>
-          <tr>
-            <th scope="row">Замена переключателей</th>
-            <td>Горячая замена (Hot Swap)</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrapper"
+     role="region"
+     aria-label="Технические характеристики клавиатуры"
+     tabindex="0">
+
+  <table class="specs-table">
+    <caption class="specs-table__caption">
+      Характеристики механической клавиатуры Akko 3098N
+    </caption>
+
+    <thead>
+      <tr>
+        <th scope="col">Характеристика</th>
+        <th scope="col">Значение</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <th scope="row">Тип клавиатуры</th>
+        <td>Механическая</td>
+      </tr>
+
+      <tr>
+        <th scope="row">Формат</th>
+        <td>1800 (компактный полноразмерный)</td>
+      </tr>
+
+      <tr>
+        <th scope="row">Подключение</th>
+        <td>Беспроводное</td>
+      </tr>
+
+      <tr>
+        <th scope="row">Подсветка</th>
+        <td>RGB</td>
+      </tr>
+
+      <tr>
+        <th scope="row">Замена переключателей</th>
+        <td>Горячая замена (Hot Swap)</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
 
       <p>
         <a href="catalog.html">← Вернуться в каталог</a>
