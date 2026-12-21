@@ -130,6 +130,10 @@ height и object-fit.
 
 https://github.com/AiRProSTo/kr3-responsive-shop
 
+## GitHub Pages
+
+[Открыть интернет-магазин](https://airprosto.github.io/kr3-responsive-shop/)
+
 ## Автор
 
 Баранов Артём Робертович
