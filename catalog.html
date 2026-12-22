@@ -1,149 +1,233 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Каталог -ShopProject</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/responsive.css">
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Каталог — ShopProject</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <script src="js/data.js" defer></script>
+  <script src="js/catalog.js" defer></script>
 </head>
 
 <body>
-    <header class="site-header">
-        <div class="site-header__inner">
-            <a class="site-header__logo" href="index.html">ShopProject</a>
 
-            <nav class="site-nav" aria-label="Основная навигация">
-                <ul class="site-nav__list">
-                    <li class="site-nav__item">
-                        <a class="site-nav__link site-nav__link--active"
-                        href="index.html"
-                        >Главная</a>
-                    </li>
+  <header class="site-header">
+    <div class="site-header__inner">
 
-                    <li class="site-nav__item">
-                        <a class="site-nav__link site-nav__link--active" href="catalog.html
-                        aria-current="page">Каталог</a>
-                    </li>
+      <a class="site-header__logo" href="index.html">
+        ShopProject
+      </a>
 
-                    <li class="site-nav__item">
-                        <a class="site-nav__link" href="contacts.html">
-                            Контакты
-                        </a>
-                    </li>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
 
-                    <li class="site-nav__item">
-                        <a class="site-nav__link" href="index.html#popular">
-                            Популярные товары
-                        </a>
-                    </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="index.html">
+              Главная
+            </a>
+          </li>
 
-                    <li class="site-nav__item">
-                        <a class="site-nav__link" href="index.html#advantages">
-                            Преимущества
-                        </a>
-                    </li>
-                </ul>
-            </nav>
+          <li class="site-nav__item">
+            <a class="site-nav__link site-nav__link--active"
+               href="catalog.html"
+               aria-current="page">
+              Каталог
+            </a>
+          </li>
+
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="contacts.html">
+              Контакты
+            </a>
+          </li>
+
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="index.html#popular">
+              Популярные товары
+            </a>
+          </li>
+
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="index.html#advantages">
+              Преимущества
+            </a>
+          </li>
+
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">
+        Главная
+      </a>
+
+      <span class="breadcrumbs__separator"
+            aria-hidden="true">/</span>
+
+      <span class="breadcrumbs__current"
+            aria-current="page">
+        Каталог
+      </span>
+    </nav>
+
+    <section class="section">
+
+      <h1>Каталог компьютерной техники</h1>
+
+      <p>
+        Выберите устройства и аксессуары для работы,
+        учёбы и развлечений.
+      </p>
+
+      <div class="catalog-layout">
+
+        <!-- Панель фильтров -->
+
+        <aside class="catalog-filters">
+
+          <h2>Фильтры</h2>
+
+          <div class="form-field">
+            <label class="form-field__label"
+                   for="search-input">
+              Поиск товара
+            </label>
+
+            <input
+              class="form-field__input"
+              type="search"
+              id="search-input"
+              placeholder="Название товара">
+          </div>
+
+          <div class="form-field">
+            <label class="form-field__label"
+                   for="category-filter">
+              Категория
+            </label>
+
+            <select class="form-field__input"
+                    id="category-filter">
+
+              <option value="all">Все категории</option>
+              <option value="keyboard">Клавиатуры</option>
+              <option value="mouse">Мыши</option>
+              <option value="headphones">Наушники</option>
+
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="form-field__label"
+                   for="sort-select">
+              Сортировка
+            </label>
+
+            <select class="form-field__input"
+                    id="sort-select">
+
+              <option value="default">По умолчанию</option>
+              <option value="price-asc">Сначала дешёвые</option>
+              <option value="price-desc">Сначала дорогие</option>
+              <option value="title">По названию</option>
+
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label>
+              <input type="checkbox" id="available-filter">
+              Только в наличии
+            </label>
+          </div>
+
+          <button type="button"
+                  class="button"
+                  id="reset-filters">
+            Сбросить фильтры
+          </button>
+
+        </aside>
+
+        <!-- Список товаров -->
+
+        <div class="catalog-content">
+
+          <h2>Товары</h2>
+
+          <p id="products-count"
+             class="products-count"
+             role="status">
+          </p>
+
+          <div class="catalog-products"
+               id="products-container">
+          </div>
+
+          <p id="empty-message"
+             class="empty-message"
+             hidden>
+            Товары не найдены. Попробуйте изменить параметры поиска.
+          </p>
+
         </div>
-    </header>
 
-    <main>
-        <nav class="breadcrumbs" aria-label="Хлебные крошки">
-            <a class="breadcrumbs__link" href="index.html">Главная</a>
-            <span class="breadcrumbs__separator" aria-hidden="true">/</span>
-            <span class="breadcrumbs__current" aria-current="page">Каталог</span>
-        </nav>
+      </div>
+    </section>
+  </main>
 
-        <section class="section">
-            <h1>Каталог компьютерной техники</h1>
-            <p>
-                Выберите устройства и аксессуары для работы, учёбы и развлечений.
-            </p>
+  <footer>
+    <p>&copy; 2026 ShopProject. Все права защищены.</p>
+  </footer>
 
-            <div class="catalog-layout">
-                <aside class="catalog-filters">
-                    <h2>Категории</h2>
+  <!-- Модальное окно -->
 
-                    <ul>
-                        <li>Клавиатуры</li>
-                        <li>Мыши</li>
-                        <li>Наушники</li>
-                    </ul>
+  <dialog id="product-dialog"
+          class="order-dialog"
+          aria-labelledby="dialog-title">
 
-                    <h3>Цена</h3>
-                    <p>От 1000 руб. до 10000 руб.</p>
-                </aside>
+    <h2 id="dialog-title"
+        class="order-dialog__title">
+      Информация о товаре
+    </h2>
 
-                <div class="catalog-products">
-                    <article class="product-card">
-                        <img class="product-card__image"
-                        src="images/НАУШНИКИ.jpg.webp"
-                        alt="Наушники TWS Samsung Galaxy Buds FE черный 2023">
-                        <h3 class="product-card__title">
-                            <a href="headphones.html">Наушники Samsung Galaxy Buds FE</a></h3>
+    <img id="dialog-image"
+         class="product-card__image"
+         alt="">
 
-                        <p class="product-card_description">
-                           Беспроводные TWS-наушники с активным шумоподавлением,
-                           качественным звуком и удобным сенсорным управлением.
-                        </p>
-                        <p class="product-card_price">
-                            Цена: 5999 руб.
-                        </p>
+    <p id="dialog-description"></p>
 
-                        <button type="button" class="button order-button product-card__button">
-                            Оформить заявку
-                        </button>
+    <p id="dialog-price"
+       class="product-card__price"></p>
 
-                        </button>
-                    </article>
+    <p id="dialog-availability"></p>
 
-                    <article class="product-card">
-                        <img class="product-card__image"
-                        src="images/МЫШЬ.jpg.webp"
-                        alt="Мышь проводная Dream Machines DM4 Evo">
-                        <h3 class="product-card__title">
-                            <a href="mouse.html">Мышь проводная Dream Machines DM4 Evo</a></h3>
+    <div class="order-form__actions">
 
-                        <p class="product-card_description">
-                             Проводная игровая мышь с точным сенсором PixArt PMW3389, 
-                             семью кнопками и RGB-подсветкой.
-                        </p>
+      <a id="dialog-order"
+         class="button"
+         href="order.html">
+        Оформить заказ
+      </a>
 
-                        <p class="product-card_price">
-                            Цена: 2799 руб.
-                        </p>
+      <button type="button"
+              class="button"
+              id="close-dialog">
+        Закрыть
+      </button>
 
-                        <button type="button" class="button order-button product-card__button">
-                            Оформить заявку
-                        </button>
-                    </article>
+    </div>
 
-                    <article class="product-card">
-                        <span class="product-card__badge">Хит продаж</span>
-                        <img class="product-card__image" 
-                        src="images/3098N_Dracula_Castl.jpg"
-                        alt="Механическая клавиатура Akko 3098N">
-                        <h3 class="product-card__title">
-                            <a href="product.html">Клавиатура Akko 3098N</a>
-                        </h3>
-                        <p class="product-card_description">
-                            Игровая беспроводная механическая клавиатура в 1800-й раскладке c северными светодиодами RGB подсветки и функцией горячей замены свитчей.
-                        </p>
-                        <p class="product-card_price">
-                            Цена: 8100 руб.
-                        </p>
-                        <button type="button" class="button order-button product-card__button">
-                            Оформить заявку
-                        </button>
-                    </article>
-                </div>
-            </div>
-        </section>
-    </main>
+  </dialog>
 
-    <footer>
-        <p>&copy; 2026 ShopProject. Все права защищены.</p>
-    </footer>
 </body>
 </html>

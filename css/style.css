@@ -432,3 +432,64 @@ a:focus-visible {
 .success-message[hidden] {
   display: none;
 }
+
+/* ===============================
+   7. Интерактивный каталог
+   =============================== */
+
+.catalog-content {
+  min-width: 0;
+}
+
+.catalog-filters {
+  align-self: start;
+}
+
+.catalog-filters .button {
+  width: 100%;
+}
+
+.products-count {
+  margin-bottom: var(--space-md);
+  color: var(--color-muted);
+  font-weight: 700;
+}
+
+.product-card__availability {
+  margin: 0;
+  font-weight: 700;
+}
+
+.in-stock {
+  color: #146c2e;
+}
+
+.out-of-stock {
+  color: var(--color-danger);
+}
+
+.empty-message {
+  padding: var(--space-lg);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.catalog-filters input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.product-card {
+  transition: box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
