@@ -454,3 +454,26 @@ textarea.form-field__input {
   }
 
 }
+
+/* ===============================
+   13. Адаптивное поле промокода
+   =============================== */
+
+@media (max-width: 639px) {
+
+  .promo__controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-md);
+  }
+
+  .promo__controls input {
+    width: 100%;
+    flex: none;
+  }
+
+  .promo__controls .button {
+    width: 100%;
+  }
+
+}

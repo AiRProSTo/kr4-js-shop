@@ -1,8 +1,12 @@
 // =================================
-// 1. Настройки корзины
+// 1. Настройки корзины и промокода
 // =================================
 
 const CART_KEY = "shopProjectCart";
+const PROMO_KEY = "shopProjectPromo";
+
+const PROMO_CODE = "MIREA10";
+const DISCOUNT_PERCENT = 10;
 
 
 // =================================
@@ -44,10 +48,65 @@ let cart = loadCart();
 
 
 // =================================
-// 3. Сохранение корзины
+// 3. Загрузка и сохранение промокода
+// =================================
+
+function loadPromo() {
+
+  try {
+
+    return cart.length > 0 &&
+      localStorage.getItem(PROMO_KEY) === PROMO_CODE;
+
+  } catch {
+
+    return false;
+
+  }
+
+}
+
+let promoApplied = loadPromo();
+
+
+function savePromo() {
+
+  try {
+
+    if (promoApplied) {
+
+      localStorage.setItem(PROMO_KEY, PROMO_CODE);
+
+    } else {
+
+      localStorage.removeItem(PROMO_KEY);
+
+    }
+
+  } catch {
+
+    showCartMessage(
+      "Не удалось сохранить состояние промокода."
+    );
+
+  }
+
+}
+
+
+// =================================
+// 4. Сохранение корзины
 // =================================
 
 function saveCart() {
+
+  if (cart.length === 0) {
+
+    promoApplied = false;
+
+    savePromo();
+
+  }
 
   try {
 
@@ -67,7 +126,7 @@ function saveCart() {
 
 
 // =================================
-// 4. Счётчик товаров
+// 5. Счётчик товаров
 // =================================
 
 function updateCartCount() {
@@ -86,7 +145,7 @@ function updateCartCount() {
 
 
 // =================================
-// 5. Вывод сообщений
+// 6. Вывод сообщений
 // =================================
 
 function showCartMessage(message) {
@@ -105,7 +164,7 @@ function showCartMessage(message) {
 
 
 // =================================
-// 6. Добавление товара
+// 7. Добавление товара
 // =================================
 
 function addToCart(productId) {
@@ -145,7 +204,7 @@ function addToCart(productId) {
 
 
 // =================================
-// 7. Удаление товара
+// 8. Удаление товара
 // =================================
 
 function removeFromCart(productId) {
@@ -164,7 +223,7 @@ function removeFromCart(productId) {
 
 
 // =================================
-// 8. Изменение количества
+// 9. Изменение количества
 // =================================
 
 function changeQuantity(productId, amount) {
@@ -196,10 +255,12 @@ function changeQuantity(productId, amount) {
 
 
 // =================================
-// 9. Расчёт общей стоимости
+// 10. Расчёт стоимости и скидки
 // =================================
 
-function calculateTotal() {
+// Стоимость без скидки
+
+function calculateSubtotal() {
 
   return cart.reduce((total, item) => {
 
@@ -218,8 +279,34 @@ function calculateTotal() {
 }
 
 
+// Размер скидки
+
+function calculateDiscount() {
+
+  if (!promoApplied) {
+    return 0;
+  }
+
+  return Math.round(
+    calculateSubtotal() * DISCOUNT_PERCENT
+  ) / 100;
+
+}
+
+
+// Итоговая стоимость
+
+function calculateTotal() {
+
+  return Math.round(
+    (calculateSubtotal() - calculateDiscount()) * 100
+  ) / 100;
+
+}
+
+
 // =================================
-// 10. Создание кнопок корзины
+// 11. Создание кнопок корзины
 // =================================
 
 function createCartButton(text, action, product) {
@@ -253,7 +340,7 @@ function createCartButton(text, action, product) {
 
 
 // =================================
-// 11. Отображение корзины
+// 12. Отображение корзины
 // =================================
 
 function renderCart() {
@@ -379,11 +466,13 @@ function renderCart() {
   quantityElement.textContent =
     `Количество товаров: ${totalQuantity}`;
 
+  updatePromoDisplay();
+
 }
 
 
 // =================================
-// 12. Обработчики событий
+// 13. Обработчики событий
 // =================================
 
 document.addEventListener("click", (event) => {
@@ -427,7 +516,7 @@ document.addEventListener("click", (event) => {
 
 
 // =================================
-// 13. Полная очистка корзины
+// 14. Полная очистка корзины
 // =================================
 
 const clearCartButton = document.querySelector("#clear-cart");
@@ -450,7 +539,157 @@ if (clearCartButton) {
 
 
 // =================================
-// 14. Инициализация
+// 15. Работа с промокодами
+// =================================
+
+const promoInput =
+  document.querySelector("#promo-input");
+
+const applyPromoButton =
+  document.querySelector("#apply-promo");
+
+const removePromoButton =
+  document.querySelector("#remove-promo");
+
+const promoMessage =
+  document.querySelector("#promo-message");
+
+
+// Применение промокода
+
+function applyPromo() {
+
+  const enteredCode =
+    promoInput.value.trim().toUpperCase();
+
+  if (enteredCode === "") {
+
+    promoMessage.textContent =
+      "Введите промокод.";
+
+    promoMessage.className =
+      "promo__message promo__message--error";
+
+    return;
+  }
+
+  if (enteredCode !== PROMO_CODE) {
+
+    promoMessage.textContent =
+      "Промокод недействителен.";
+
+    promoMessage.className =
+      "promo__message promo__message--error";
+
+    return;
+  }
+
+  promoApplied = true;
+
+  savePromo();
+
+  renderCart();
+
+}
+
+
+// Отмена промокода
+
+function removePromo() {
+
+  promoApplied = false;
+
+  savePromo();
+
+  promoInput.value = "";
+
+  renderCart();
+
+}
+
+
+// Обновление интерфейса промокода
+
+function updatePromoDisplay() {
+
+  if (!promoInput) {
+    return;
+  }
+
+  const originalPrice =
+    document.querySelector("#cart-original-price");
+
+  const discountElement =
+    document.querySelector("#cart-discount");
+
+  promoInput.disabled = promoApplied;
+
+  applyPromoButton.hidden = promoApplied;
+
+  removePromoButton.hidden = !promoApplied;
+
+  originalPrice.hidden = !promoApplied;
+
+  discountElement.hidden = !promoApplied;
+
+  if (promoApplied) {
+
+    promoInput.value = PROMO_CODE;
+
+    promoMessage.textContent =
+      `Промокод применён. Скидка ${DISCOUNT_PERCENT}%.`;
+
+    promoMessage.className =
+      "promo__message promo__message--success";
+
+    originalPrice.textContent =
+      `Стоимость без скидки: ${calculateSubtotal()
+        .toLocaleString("ru-RU")} ₽`;
+
+    discountElement.textContent =
+      `Ваша скидка: ${calculateDiscount()
+        .toLocaleString("ru-RU")} ₽`;
+
+  } else {
+
+    promoInput.value = "";
+
+    promoMessage.textContent = "";
+
+    promoMessage.className = "promo__message";
+
+  }
+
+}
+
+
+// =================================
+// 16. Обработчики событий промокода
+// =================================
+
+if (applyPromoButton && removePromoButton && promoInput) {
+
+  applyPromoButton.addEventListener("click", applyPromo);
+
+  removePromoButton.addEventListener("click", removePromo);
+
+  promoInput.addEventListener("keydown", (event) => {
+
+    if (event.key === "Enter") {
+
+      event.preventDefault();
+
+      applyPromo();
+
+    }
+
+  });
+
+}
+
+
+// =================================
+// 17. Инициализация
 // =================================
 
 updateCartCount();
@@ -458,7 +697,13 @@ updateCartCount();
 renderCart();
 
 window.addEventListener("pageshow", () => {
+
   cart = loadCart();
+
+  promoApplied = loadPromo();
+
   updateCartCount();
+
   renderCart();
+
 });
