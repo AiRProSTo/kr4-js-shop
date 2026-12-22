@@ -493,3 +493,55 @@ a:focus-visible {
 .product-card:hover {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
+
+/* ===============================
+   8. Валидация формы заказа
+   =============================== */
+
+.form-error {
+  margin: var(--space-xs) 0 0;
+  color: var(--color-danger);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.form-error:empty {
+  display: none;
+}
+
+.form-field__input.input-error {
+  border: 2px solid var(--color-danger);
+  background-color: #fff3f3;
+}
+
+.form-field__input.input-error:focus-visible {
+  outline: 2px solid var(--color-danger);
+  outline-offset: 3px;
+}
+
+.selected-price {
+  padding: var(--space-md);
+  margin-bottom: var(--space-lg);
+  background-color: var(--color-surface-accent);
+  color: var(--color-primary-dark);
+  font-size: 1.125rem;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+}
+
+.checkout-form input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.checkout-form input[type="checkbox"].input-error {
+  outline: 2px solid var(--color-danger);
+  outline-offset: 2px;
+}
+
+.success-message {
+  color: #146c2e;
+  font-weight: 600;
+}
