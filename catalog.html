@@ -12,6 +12,7 @@
 
   <script src="js/data.js" defer></script>
   <script src="js/catalog.js" defer></script>
+  <script src="js/cart.js" defer></script>
 </head>
 
 <body>
@@ -58,6 +59,12 @@
             </a>
           </li>
 
+          <li class="site-nav__item">
+                <a class="site-nav__link" href="cart.html">
+                    Корзина (<span class="cart-count">0</span>)
+                </a>
+            </li>
+
         </ul>
       </nav>
     </div>
@@ -82,6 +89,12 @@
     <section class="section">
 
       <h1>Каталог компьютерной техники</h1>
+
+      <p id="cart-message"
+         class="success-message"
+         role="status"
+         hidden> 
+         </p>
 
       <p>
         Выберите устройства и аксессуары для работы,

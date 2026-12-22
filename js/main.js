@@ -1,49 +1,150 @@
+// =================================
+// 1. Получение элементов страницы
+// =================================
+
 const dialog = document.querySelector("#order-dialog");
-const orderButton = document.querySelectorAll(".order-button");
+
+const orderButtons = document.querySelectorAll(".order-button");
+
 const closeButton = document.querySelector("#close-dialog");
-
-orderButton.forEach(button => {
-    button.addEventListener("click", () => {
-        dialog.showModal();
-    });
-});
-
-closeButton.addEventListener("click", () =>{
-    dialog.close();
-});
 
 const orderForm = document.querySelector("#order-form");
 
-const formFields = orderForm.querySelectorAll("input, textarea");
 
-formFields.forEach((field) => {
+// =================================
+// 2. Инициализация модального окна
+// =================================
+
+if (dialog && orderForm && closeButton) {
+
+  const formFields = orderForm.querySelectorAll(
+    "input, textarea"
+  );
+
+  // Создание сообщения об успехе
+
+  const successMessage = document.createElement("p");
+
+  successMessage.classList.add("success-message");
+
+  successMessage.setAttribute("role", "status");
+
+  successMessage.hidden = true;
+
+  dialog.append(successMessage);
+
+
+  // =================================
+  // 3. Открытие модального окна
+  // =================================
+
+  orderButtons.forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+      successMessage.hidden = true;
+
+      dialog.showModal();
+
+    });
+
+  });
+
+
+  // =================================
+  // 4. Закрытие модального окна
+  // =================================
+
+  closeButton.addEventListener("click", () => {
+
+    dialog.close();
+
+  });
+
+
+  // =================================
+  // 5. Проверка полей формы
+  // =================================
+
+  formFields.forEach((field) => {
+
     field.addEventListener("invalid", () => {
-        field.setAttribute("aria-invalid", "true");
+
+      field.setAttribute("aria-invalid", "true");
+
     });
 
     field.addEventListener("input", () => {
-        if (field.checkValidity()) {
-            field.removeAttribute("aria-invalid");
-        }
-    });
-});
 
-orderForm.addEventListener("submit", (event) => {
+      if (field.checkValidity()) {
+
+        field.removeAttribute("aria-invalid");
+
+      }
+
+      successMessage.hidden = true;
+
+    });
+
+  });
+
+
+  // =================================
+  // 6. Обработка отправки заявки
+  // =================================
+
+  orderForm.addEventListener("submit", (event) => {
+
     event.preventDefault();
 
-    if (!orderForm.checkValidity()) {
-        orderForm.reportValidity();
-        return;
+    if (!orderForm.reportValidity()) {
+      return;
     }
 
-    alert("Заявка отправлена!")
-
     orderForm.reset();
 
-    orderForm.reset();
+    clearValidationErrors();
+
+    successMessage.textContent =
+      "Заявка успешно подготовлена! Демонстрационный режим.";
+
+    successMessage.hidden = false;
+
+    successMessage.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
+
+  });
+
+
+  // =================================
+  // 7. Очистка ошибок
+  // =================================
+
+  function clearValidationErrors() {
 
     formFields.forEach((field) => {
-        field.removeAttribute("aria-invalid");
+
+      field.removeAttribute("aria-invalid");
+
     });
-    dialog.close();
-})
+
+  }
+
+
+  // =================================
+  // 8. Сброс после закрытия окна
+  // =================================
+
+  dialog.addEventListener("close", () => {
+
+    orderForm.reset();
+
+    clearValidationErrors();
+
+    successMessage.hidden = true;
+
+  });
+
+}

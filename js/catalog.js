@@ -145,16 +145,39 @@ function createProductCard(product) {
   button.textContent = "Подробнее";
   button.dataset.productId = product.id;
 
-  // Добавление элементов в карточку
+  // Кнопка добавления в корзину
 
-  card.append(
-    image,
-    title,
-    description,
-    price,
-    availability,
-    button
-  );
+const cartButton = document.createElement("button");
+
+cartButton.type = "button";
+
+cartButton.classList.add("button", "cart-button");
+
+cartButton.dataset.addToCart = product.id;
+
+if (product.isAvailable) {
+
+  cartButton.textContent = "В корзину";
+
+} else {
+
+  cartButton.textContent = "Нет в наличии";
+
+  cartButton.disabled = true;
+
+}
+
+// Добавление элементов в карточку
+
+card.append(
+  image,
+  title,
+  description,
+  price,
+  availability,
+  button,
+  cartButton
+);
 
   return card;
 }

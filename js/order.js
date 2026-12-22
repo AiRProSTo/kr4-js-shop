@@ -32,6 +32,25 @@ const selectedPrice =
 const submitButton =
   checkoutForm.querySelector('[type="submit"]');
 
+// Получение элементов корзины
+
+const checkoutCart =
+  document.querySelector("#checkout-cart");
+
+const checkoutCartList =
+  document.querySelector("#checkout-cart-list");
+
+const productField =
+  document.querySelector("#product-field");
+
+// Определение режима оформления заказа
+
+const orderParams =
+  new URLSearchParams(window.location.search);
+
+const isCartMode =
+  orderParams.get("mode") === "cart";
+
 
 // =================================
 // 2. Формирование списка товаров
@@ -190,6 +209,66 @@ function clearAllErrors() {
 
 }
 
+// =================================
+// Отображение состава заказа
+// =================================
+
+function renderCheckoutCart() {
+
+  checkoutCart.hidden = false;
+
+  productField.hidden = true;
+
+  productSelect.disabled = true;
+
+  checkoutCartList.replaceChildren();
+
+  if (cart.length === 0) {
+
+    const emptyItem = document.createElement("li");
+
+    emptyItem.textContent = "Ваша корзина пуста.";
+
+    checkoutCartList.append(emptyItem);
+
+    selectedPrice.textContent = "Стоимость заказа: 0 ₽";
+
+    submitButton.disabled = true;
+
+    return;
+  }
+
+  cart.forEach((item) => {
+
+    const product = products.find((product) => {
+      return product.id === item.id;
+    });
+
+    if (!product) {
+      return;
+    }
+
+    const listItem = document.createElement("li");
+
+    listItem.classList.add("checkout-cart__item");
+
+    const subtotal = product.price * item.quantity;
+
+    listItem.textContent =
+      `${product.title} — ${item.quantity} шт. — ` +
+      `${subtotal.toLocaleString("ru-RU")} ₽`;
+
+    checkoutCartList.append(listItem);
+
+  });
+
+  selectedPrice.textContent =
+    `Стоимость заказа: ${calculateTotal()
+      .toLocaleString("ru-RU")} ₽`;
+
+  submitButton.disabled = false;
+}
+
 
 // =================================
 // 9. Валидация формы
@@ -201,7 +280,19 @@ function validateForm() {
 
   clearAllErrors();
 
-  // Проверка товара
+  // Проверка товара или корзины
+
+if (isCartMode) {
+
+  if (cart.length === 0) {
+
+    renderCheckoutCart();
+
+    isValid = false;
+
+  }
+
+} else {
 
   const product = getSelectedProduct();
 
@@ -214,7 +305,10 @@ function validateForm() {
     );
 
     isValid = false;
+
   }
+
+}
 
   // Проверка имени
 
@@ -315,15 +409,47 @@ checkoutForm.addEventListener("submit", (event) => {
     return;
   }
 
-  const product = getSelectedProduct();
-
   const customerName = nameInput.value.trim();
 
-  const message =
-    `${customerName}, заявка успешно подготовлена! ` +
-    `Товар: ${product.title}. ` +
-    `Стоимость: ${product.price.toLocaleString("ru-RU")} ₽. ` +
-    `Демонстрационный режим. Данные не отправляются на сервер.`;
+  let message = "";
+
+  // Оформление заказа из корзины
+
+  if (isCartMode) {
+
+    const total = calculateTotal();
+
+    const quantity = cart.reduce((sum, item) => {
+      return sum + item.quantity;
+    }, 0);
+
+    message =
+      `${customerName}, заказ успешно подготовлен! ` +
+      `Количество товаров: ${quantity}. ` +
+      `Общая стоимость: ${total.toLocaleString("ru-RU")} ₽. ` +
+      `Демонстрационный режим.`;
+
+    // Очистка корзины после оформления
+
+    cart = [];
+
+    saveCart();
+
+    renderCheckoutCart();
+
+  } else {
+
+    // Оформление одного товара
+
+    const product = getSelectedProduct();
+
+    message =
+      `${customerName}, заявка успешно подготовлена! ` +
+      `Товар: ${product.title}. ` +
+      `Стоимость: ${product.price.toLocaleString("ru-RU")} ₽. ` +
+      `Демонстрационный режим.`;
+
+  }
 
   checkoutForm.reset();
 
@@ -338,7 +464,6 @@ checkoutForm.addEventListener("submit", (event) => {
 
 });
 
-
 // =================================
 // 11. Очистка формы
 // =================================
@@ -349,10 +474,17 @@ checkoutForm.addEventListener("reset", () => {
 
   checkoutMessage.hidden = true;
 
-  selectedPrice.textContent = "Стоимость заказа: 0 ₽";
+  if (isCartMode) {
+
+    renderCheckoutCart();
+
+  } else {
+
+    selectedPrice.textContent = "Стоимость заказа: 0 ₽";
+
+  }
 
 });
-
 
 // =================================
 // 12. Обработка изменения полей
@@ -380,13 +512,24 @@ formFields.forEach((field) => {
 
 productSelect.addEventListener("change", updatePrice);
 
-
 // =================================
 // 13. Инициализация страницы
 // =================================
 
-renderProductOptions();
+if (isCartMode) {
 
-selectProductFromURL();
+  renderCheckoutCart();
 
-submitButton.disabled = false;
+  window.addEventListener("pageshow", () => {
+    renderCheckoutCart();
+  });
+
+} else {
+
+  renderProductOptions();
+
+  selectProductFromURL();
+
+  submitButton.disabled = false;
+
+}

@@ -545,3 +545,130 @@ a:focus-visible {
   color: #146c2e;
   font-weight: 600;
 }
+
+/* ===============================
+   9. Корзина товаров
+   =============================== */
+
+.cart-items {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+}
+
+.cart-item__image {
+  width: 180px;
+  height: 150px;
+  object-fit: contain;
+}
+
+.cart-item__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-item__content h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+.cart-item__controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.cart-item__controls span {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.cart-item__controls .button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.cart-item__controls [data-action="remove"] {
+  background-color: var(--color-danger);
+}
+
+.cart-summary {
+  margin-top: var(--space-lg);
+  padding: var(--space-lg);
+  background-color: var(--color-surface-accent);
+  border-radius: var(--radius-lg);
+}
+
+.cart-summary h2 {
+  margin-top: 0;
+}
+
+.cart-summary .product-card__price {
+  font-size: 1.5rem;
+}
+
+.cart-button {
+  background-color: #146c2e;
+  min-height: 44px;
+}
+
+.cart-button:hover {
+  background-color: #0c5020;
+}
+
+.cart-button:disabled {
+  background-color: var(--color-muted);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.cart-count {
+  font-weight: 700;
+}
+
+/* ===============================
+   10. Состав заказа
+   =============================== */
+
+.checkout-cart {
+  padding: var(--space-md);
+  margin-bottom: var(--space-lg);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.checkout-cart h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+.checkout-cart__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.checkout-cart__item {
+  padding: var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+
+.checkout-cart__item:last-child {
+  border-bottom: none;
+}

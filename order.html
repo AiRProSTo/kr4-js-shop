@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/responsive.css">
 
   <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
   <script src="js/order.js" defer></script>
 </head>
 
@@ -53,6 +54,17 @@
           <li class="site-nav__item">
             <a class="site-nav__link" href="index.html#advantages">
               Преимущества
+            </a>
+          </li>
+
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="cart.html">
+              Корзина (<span class="cart-count">0</span>)
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="cart.html">
+              Корзина (<span class="cart-count">0</span>)
             </a>
           </li>
 
@@ -99,9 +111,21 @@
             class="checkout-form"
             novalidate>
 
+        <!-- Состав заказа из корзины -->
+
+        <div id="checkout-cart" class="checkout-cart" hidden>
+
+          <h2>Состав заказа</h2>
+
+          <ul id="checkout-cart-list"
+            class="checkout-cart__list">
+          </ul>
+
+        </div>
+
         <!-- Выбор товара -->
 
-        <div class="form-field">
+        <div class="form-field" id="product-field">
 
           <label class="form-field__label"
                  for="product-select">
